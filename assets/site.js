@@ -70,34 +70,37 @@
       const R=cards.map(c=>{const r=c.getBoundingClientRect();return {x:r.left-fr.left,y:r.top-fr.top,w:r.width,h:r.height};});
       const row=Math.abs(R[0].y-R[R.length-1].y)<4;
       const rw=row?16:12;
-      let P,start,end,horizon;
+      let P,start,end,horizon,band=H;
       if(row){
         const wv=[10,-2,4,-6,2];
         P=R.map((r,i)=>[r.x+r.w/2,r.y-24+wv[i%5]]);
         horizon=Math.max(24,Math.min(R[0].y*.45,Math.min(...P.map(p=>p[1]))-40));
         start=[-20,P[0][1]+26];end=[W+20,P[P.length-1][1]-18];
       }else{
-        const gx=R[0].x-18;
+        /* phone: a small field at the top; the road leaves it and runs down past each topic */
+        const gx=R[0].x-16;
+        band=R[0].y-4;
         P=R.map(r=>[gx,r.y+r.h/2]);
-        horizon=Math.max(26,R[0].y*.45);
-        start=[Math.min(W*.6,gx+190),horizon+8];end=[gx,H+30];
-        P=[[gx+22,Math.max(R[0].y-26,horizon+14)],...P];
+        horizon=Math.max(24,band*.42);
+        const last=R[R.length-1];
+        start=[Math.min(W*.72,gx+230),horizon+10];end=[gx,last.y+last.h-6];
+        P=[[gx+30,band-14],...P];
       }
-      const rows=(()=>{let s='',y=horizon+6,gap=5,k=0;while(y<H+10&&k<80){s+=`<path d="M-10 ${f1(y)} Q ${f1(W/2)} ${f1(y-8+k*.3)} ${W+10} ${f1(y+3)}" style="fill:none;stroke:var(--row);stroke-width:${Math.min(3.4,1+k*.12).toFixed(2)};opacity:${Math.min(.5,.18+k*.02).toFixed(2)}"/>`;y+=gap;gap=Math.min(row?18:26,gap*1.16+.6);k++;}return s;})();
+      const rows=(()=>{let s='',y=horizon+6,gap=5,k=0;while(y<band+10&&k<80){s+=`<path d="M-10 ${f1(y)} Q ${f1(W/2)} ${f1(y-8+k*.3)} ${W+10} ${f1(y+3)}" style="fill:none;stroke:var(--row);stroke-width:${Math.min(3.4,1+k*.12).toFixed(2)};opacity:${Math.min(.5,.18+k*.02).toFixed(2)}"/>`;y+=gap;gap=Math.min(row?18:26,gap*1.16+.6);k++;}return s;})();
       const d=curve([start,...P,end]);
       const sr=Math.min(28,Math.max(14,W*.03));
       sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
       sv.setAttribute('preserveAspectRatio','none');
       sv.innerHTML=`<defs>
         <linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
-        <linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--f1)"/><stop offset="${row?1:.35}" style="stop-color:var(--f2)"/></linearGradient>
+        <linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--f1)"/><stop offset="1" style="stop-color:var(--f2)"/></linearGradient>
       </defs>
       <rect width="${W}" height="${f1(horizon+40)}" fill="url(#gs)"/>
       <circle cx="${f1(W*.84)}" cy="${f1(Math.max(sr+6,horizon*.42))}" r="${f1(sr)}" style="fill:var(--sun)"/>
       <path d="M0 ${f1(horizon-6)} C ${f1(W*.18)} ${f1(horizon-36)}, ${f1(W*.34)} ${f1(horizon-26)}, ${f1(W*.5)} ${f1(horizon-14)} S ${f1(W*.82)} ${f1(horizon-42)}, ${W} ${f1(horizon-22)} V ${f1(horizon+20)} H0Z" style="fill:var(--hill1)"/>
       <path d="M0 ${f1(horizon+2)} C ${f1(W*.25)} ${f1(horizon-16)}, ${f1(W*.45)} ${f1(horizon-8)}, ${f1(W*.62)} ${f1(horizon-4)} S ${f1(W*.9)} ${f1(horizon-14)}, ${W} ${f1(horizon-8)} V ${f1(horizon+20)} H0Z" style="fill:var(--hill2)"/>
-      <path d="M0 ${f1(horizon+6)} Q ${f1(W/2)} ${f1(horizon-4)} ${W} ${f1(horizon+6)} V ${H} H0Z" fill="url(#gf)"/>
-      ${rows}
+      <path d="M0 ${f1(horizon+6)} Q ${f1(W/2)} ${f1(horizon-4)} ${W} ${f1(horizon+6)} V ${f1(band)} H0Z" fill="url(#gf)"/>
+      ${row?rows:`<clipPath id="cb"><rect width="${W}" height="${f1(band)}"/></clipPath><g clip-path="url(#cb)">${rows}</g>`}
       <path id="road" d="${d}" style="fill:none;stroke:var(--road);stroke-width:${rw};stroke-linecap:round"/>
       <path d="${d}" style="fill:none;stroke:var(--f2);stroke-width:1.5;stroke-dasharray:2 10;opacity:.45"/>`;
       const road=sv.querySelector('#road');
@@ -105,7 +108,7 @@
       let st='';
       const wp=road.getPointAtLength(L*(row?.03:.02));
       if(row)st+=walkers(wp.x,wp.y-rw*.2);
-      else st+=`<g transform="translate(${f1(wp.x+4)} ${f1(wp.y-2)}) scale(.8)">${walkers(0,0)}</g>`;
+      else st+=`<g transform="translate(${f1(wp.x+2)} ${f1(wp.y-2)}) scale(-.8,.8)">${walkers(0,0)}</g>`;
       const S=row?P:P.slice(1);
       S.forEach((p,i)=>{st+=`<circle class="dot" data-i="${i}" cx="${f1(p[0])}" cy="${f1(p[1])}" r="${row?9:8}"/>`;});
       sv.insertAdjacentHTML('beforeend',st);
