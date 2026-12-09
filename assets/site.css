@@ -143,29 +143,51 @@ footer p{margin:0 0 6px;max-width:62em}
 .field>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .field .dot{fill:var(--acc);stroke:#fff;stroke-width:3;transform-box:fill-box;transform-origin:center;transition:transform .15s}
 .field .dot.on{transform:scale(1.35)}
-.field .sky{flex:none;height:170px}
-.field>.wrap{position:relative;width:100%;padding-bottom:30px}
-.field .topics{margin-top:0;gap:14px}
-.field .topics a{margin-left:34px;box-shadow:0 2px 12px rgba(20,45,15,.16);border-color:rgba(255,255,255,.7)}
+.field .sky{flex:none;height:72px}
+.field>.wrap{position:relative;width:100%;padding-bottom:16px}
+.field .topics{margin-top:0;gap:8px}
+.field .topics a{margin-left:30px;gap:1px;padding:8px 34px 9px 14px;box-shadow:0 2px 10px rgba(20,45,15,.16);border-color:rgba(255,255,255,.7)}
+.field .topics a::after{top:50%;bottom:auto;transform:translateY(-50%)}
 .field .topics a:hover{background:var(--bg);border-color:var(--green)}
+.field .tk{line-height:1.35}
 .field .tk::before{display:none}
-@media(min-width:1000px){
+.field .tq{font-size:17.5px;padding-right:0}
+body.hp footer{margin-top:0}
+/* phone: title, then the five topics, then the doctor card, so the topics are all on the first screen */
+@media(max-width:759px){
+  body.hp{display:flex;flex-direction:column}
+  body.hp header.top{display:contents}
+  body.hp .top>div:first-child{order:1;padding:16px max(min(5vw,48px),16px) 12px}
+  body.hp h1{font-size:40px}
+  body.hp h1 small{margin-top:6px;font-size:.42em}
+  body.hp .aud{margin-top:8px}
+  body.hp .cnt{display:none}
+  body.hp .field{order:2}
+  body.hp .card{order:3;margin:18px max(min(5vw,48px),16px) 4px}
+  body.hp footer{order:4;margin-top:18px}
+}
+/* tablet and computer: cards in one row, the road stops above each card */
+@media(min-width:760px){
+  body.hp .top{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end}
   .field .sky{height:200px}
-  .field .topics a{margin-left:0}
+  .field .topics{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .field .topics a{margin-left:0;gap:4px;padding:12px 14px 12px 16px}
+  .field .topics a::after{top:auto;bottom:12px;transform:none}
+  .field .topics a{container-type:inline-size}
+  .field .tq{font-size:min(17.5px,calc((100cqi - 19px)/7.3));padding-right:18px}
+  .field br.d{display:inline}
   .field>.wrap{padding-bottom:26px}
 }
-body.hp footer{margin-top:0}
-/* home on a computer screen: everything fits without scrolling; the picture takes the height that is left (set by site.js) */
-@media(min-width:1000px) and (min-height:540px){
+/* computer screen: everything fits without scrolling; the picture takes the height that is left (set by site.js) */
+@media(min-width:760px) and (min-height:500px){
   body.hp{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
   body.hp>.wrap{width:100%}
   body.hp .top{padding-top:clamp(14px,3vh,44px);padding-bottom:clamp(12px,2.2vh,28px)}
-  body.hp h1{font-size:clamp(46px,min(7.2vw,8.4vh),68px)}
+  body.hp h1{font-size:clamp(40px,min(7.2vw,8.4vh),68px)}
   body.hp .card{padding:14px 18px}
   body.hp .card p{line-height:1.55}
   body.hp .card .nm{margin:0 0 4px}
   body.hp .field{flex:none}
-  body.hp .topics a{padding:12px 16px 12px 18px}
   body.hp footer{flex:1 0 auto}
   body.hp footer .wrap{padding-top:14px;padding-bottom:16px}
   body.hp footer p{margin:0 0 2px}

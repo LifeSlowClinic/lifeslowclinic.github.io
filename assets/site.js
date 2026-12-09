@@ -39,7 +39,7 @@
     const sky=field.querySelector('.sky');
     const cards=[...field.querySelectorAll('.topics a')];
     const f1=v=>v.toFixed(1);
-    const fitQ=matchMedia('(min-width:1000px) and (min-height:540px)');
+    const fitQ=matchMedia('(min-width:760px) and (min-height:500px)');
     const walkers=(x,y)=>`<g style="fill:var(--fig);stroke:var(--fig)">
       <ellipse cx="${f1(x-8)}" cy="${f1(y+1)}" rx="8" ry="2" style="stroke:none;opacity:.18"/>
       <ellipse cx="${f1(x+12)}" cy="${f1(y+1)}" rx="8" ry="2" style="stroke:none;opacity:.18"/>
@@ -79,9 +79,9 @@
       }else{
         const gx=R[0].x-18;
         P=R.map(r=>[gx,r.y+r.h/2]);
-        horizon=Math.max(30,R[0].y*.5);
-        start=[Math.min(W*.55,gx+150),horizon+12];end=[gx,H+30];
-        P=[[gx+26,R[0].y-36],...P];
+        horizon=Math.max(26,R[0].y*.45);
+        start=[Math.min(W*.6,gx+190),horizon+8];end=[gx,H+30];
+        P=[[gx+22,Math.max(R[0].y-26,horizon+14)],...P];
       }
       const rows=(()=>{let s='',y=horizon+6,gap=5,k=0;while(y<H+10&&k<80){s+=`<path d="M-10 ${f1(y)} Q ${f1(W/2)} ${f1(y-8+k*.3)} ${W+10} ${f1(y+3)}" style="fill:none;stroke:var(--row);stroke-width:${Math.min(3.4,1+k*.12).toFixed(2)};opacity:${Math.min(.5,.18+k*.02).toFixed(2)}"/>`;y+=gap;gap=Math.min(row?18:26,gap*1.16+.6);k++;}return s;})();
       const d=curve([start,...P,end]);
@@ -104,7 +104,8 @@
       const L=road.getTotalLength();
       let st='';
       const wp=road.getPointAtLength(L*(row?.03:.02));
-      if(row||W>=340)st+=walkers(wp.x+(row?0:6),wp.y-rw*.2);
+      if(row)st+=walkers(wp.x,wp.y-rw*.2);
+      else st+=`<g transform="translate(${f1(wp.x+4)} ${f1(wp.y-2)}) scale(.8)">${walkers(0,0)}</g>`;
       const S=row?P:P.slice(1);
       S.forEach((p,i)=>{st+=`<circle class="dot" data-i="${i}" cx="${f1(p[0])}" cy="${f1(p[1])}" r="${row?9:8}"/>`;});
       sv.insertAdjacentHTML('beforeend',st);
