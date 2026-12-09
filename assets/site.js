@@ -13,8 +13,8 @@
   document.querySelectorAll('.share .more').forEach(b=>{
     if(!navigator.share)return;
     b.hidden=false;
-    /* link inside the text, so chat apps such as Messenger send one message with the preview under it */
-    b.addEventListener('click',()=>navigator.share({text:b.dataset.text+'\n'+b.dataset.url}).catch(()=>{}));
+    /* the link goes as its own field so Messenger and others draw the preview card */
+    b.addEventListener('click',()=>navigator.share({title:document.title,text:b.dataset.text,url:b.dataset.url}).catch(()=>{}));
   });
 
   const chips=[...document.querySelectorAll('.chip')];
