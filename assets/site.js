@@ -1,4 +1,10 @@
 {
+  /* on the live site, show short addresses (/aging rather than /aging.html) */
+  if(location.hostname==='lifeslowclinic.github.io'&&/\.html$/.test(location.pathname)){
+    const p=location.pathname.replace(/index\.html$/,'').replace(/\.html$/,'');
+    try{history.replaceState(history.state,'',p+location.search+location.hash)}catch(_){}
+  }
+
   /* old links such as /#frailty now open that topic's page */
   const hs=location.hash.slice(1);
   if(document.getElementById('scene')&&['aging','frailty','meds','dementia','palliative'].includes(hs))location.replace(hs+'.html');

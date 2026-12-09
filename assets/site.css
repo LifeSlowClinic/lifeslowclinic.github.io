@@ -128,3 +128,13 @@ footer p{margin:0 0 6px;max-width:62em}
 .share .more{appearance:none;font:inherit;font-size:16px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .share .more:hover{border-color:var(--green)}
 .note{margin:2px 0 10px;font-size:15px;color:var(--mute)}
+.myth{margin:0 0 14px;padding:18px 20px;border-radius:16px;background:var(--pale);border:1px solid var(--line)}
+.myth h3{font-size:21px;line-height:1.35;margin:0 0 4px;font-weight:700}
+.myth dl{margin:0}
+.myth dl>div{padding:12px 0;border-bottom:1px dashed color-mix(in srgb,var(--green) 30%,transparent)}
+.myth dl>div:last-child{border-bottom:0;padding-bottom:4px}
+.myth dt{font-size:15.5px;color:var(--mute)}
+.myth dd{margin:4px 0 0;font-size:15.5px;color:var(--ink)}
+.myth .lb{display:inline-block;font-size:13px;line-height:1;padding:4px 7px;margin-right:6px;border-radius:999px;background:var(--line);color:var(--mute);font-weight:700;vertical-align:2px}
+.myth .lb.ok{background:var(--green);color:#fff}
+.myth .src{margin:12px 0 0;font-size:15px;color:var(--mute)}
