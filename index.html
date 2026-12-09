@@ -48,6 +48,10 @@ h1 small{display:block;font-size:.4em;font-weight:400;letter-spacing:0;margin-to
 .card{padding:18px 20px;border-radius:16px;background:var(--pale);border:1px solid var(--line)}
 .card p{margin:0;font-size:15.5px}
 .card .lb{font-size:13px;color:var(--mute)}
+.card .sp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin-top:10px;font-size:15px}
+.card .sp+.sp{margin-top:4px}
+.card .sp .k{font-size:13px;color:var(--mute);padding-top:2px}
+.card .sp i{font-style:normal;white-space:nowrap}
 .card .nm{font-size:26px;line-height:1.2;margin:2px 0 6px;font-weight:700}
 
 .fig{position:relative;display:block;height:clamp(230px,28vw,320px);background:var(--sky1)}
@@ -116,6 +120,8 @@ footer p{margin:0 0 6px;max-width:62em}
     <p class="lb">受訪醫師</p>
     <p class="nm">張舜欽</p>
     <p>嘉義長庚醫院 家庭醫學科醫師<br>居家醫療整合醫療中心主任</p>
+    <p class="sp"><span class="k">專科</span><span><i>家庭醫學</i>、<i>老年醫學</i>、<i>安寧緩和醫學</i>、<i>醫院整合醫學</i></span></p>
+    <p class="sp"><span class="k">專長</span><span><i>老年醫學</i>、<i>藥物整合</i>、<i>居家醫療</i>、<i>安寧緩和</i>、<i>預立醫療照護諮商</i></span></p>
   </div>
 </header>
 
