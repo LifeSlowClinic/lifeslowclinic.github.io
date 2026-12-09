@@ -7,7 +7,7 @@
   document.querySelectorAll('.share .more').forEach(b=>{
     if(!navigator.share)return;
     b.hidden=false;
-    b.addEventListener('click',()=>navigator.share({title:document.title,url:b.dataset.url}).catch(()=>{}));
+    b.addEventListener('click',()=>navigator.share({title:document.title,text:b.dataset.text,url:b.dataset.url}).catch(()=>{}));
   });
 
   const chips=[...document.querySelectorAll('.chip')];
