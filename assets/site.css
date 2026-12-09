@@ -138,20 +138,35 @@ footer p{margin:0 0 6px;max-width:62em}
 .myth .lb{display:inline-block;font-size:13px;line-height:1;padding:4px 7px;margin-right:6px;border-radius:999px;background:var(--line);color:var(--mute);font-weight:700;vertical-align:2px}
 .myth .lb.ok{background:var(--green);color:#fff}
 .myth .src{margin:12px 0 0;font-size:15px;color:var(--mute)}
-/* home on a computer screen: everything fits without scrolling; the field picture takes the space that is left */
-@media(min-width:880px) and (min-height:540px){
+/* home: the field runs behind the five topic cards */
+.field{position:relative;display:flex;flex-direction:column;background:var(--f2);overflow:hidden}
+.field>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.field .dot{fill:var(--acc);stroke:#fff;stroke-width:3;transform-box:fill-box;transform-origin:center;transition:transform .15s}
+.field .dot.on{transform:scale(1.35)}
+.field .sky{flex:none;height:170px}
+.field>.wrap{position:relative;width:100%;padding-bottom:30px}
+.field .topics{margin-top:0;gap:14px}
+.field .topics a{margin-left:34px;box-shadow:0 2px 12px rgba(20,45,15,.16);border-color:rgba(255,255,255,.7)}
+.field .topics a:hover{background:var(--bg);border-color:var(--green)}
+.field .tk::before{display:none}
+@media(min-width:1000px){
+  .field .sky{height:200px}
+  .field .topics a{margin-left:0}
+  .field>.wrap{padding-bottom:26px}
+}
+body.hp footer{margin-top:0}
+/* home on a computer screen: everything fits without scrolling; the picture takes the height that is left (set by site.js) */
+@media(min-width:1000px) and (min-height:540px){
   body.hp{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
   body.hp>.wrap{width:100%}
   body.hp .top{padding-top:clamp(14px,3vh,44px);padding-bottom:clamp(12px,2.2vh,28px)}
   body.hp h1{font-size:clamp(46px,min(7.2vw,8.4vh),68px)}
-  body.hp .fig{flex:1000 1 0;height:auto;min-height:96px;max-height:320px}
   body.hp .card{padding:14px 18px}
   body.hp .card p{line-height:1.55}
   body.hp .card .nm{margin:0 0 4px}
-  body.hp main{flex:none}
-  body.hp .topics{margin-top:14px}
+  body.hp .field{flex:none}
   body.hp .topics a{padding:12px 16px 12px 18px}
-  body.hp footer{flex:1 0 auto;margin-top:14px}
+  body.hp footer{flex:1 0 auto}
   body.hp footer .wrap{padding-top:14px;padding-bottom:16px}
   body.hp footer p{margin:0 0 2px}
 }
