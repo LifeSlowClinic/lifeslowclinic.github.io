@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>人生慢診｜張舜欽醫師受訪衛教整理</title>
-<meta name="claude:search" content="醫師受訪的衛教報導與影片整理頁，用家屬常問的問題分成五個主題：活得健康、腳有力氣、藥吃得對、不怕走失、好好陪伴最後一段路。頁首是一條穿過稻田的小路插畫，五個站點可點選跳到各主題；每則先寫一句白話重點，原媒體標題列在下方。白底、稻綠與柿橙，像一本親切的健康筆記。">
+<meta name="claude:search" content="醫師受訪的衛教報導與影片整理頁，用家屬常問的問題分成五個主題：活得健康、腳有力氣、藥吃得對、不怕走失、好好陪伴最後一段路。頁首是一條穿過稻田的小路插畫，下方五張主題卡片可點選跳到各主題；每則先寫一句白話重點，原媒體標題列在下方。白底、稻綠與柿橙，像一本親切的健康筆記。">
 <meta name="description" content="人生慢診：嘉義長庚醫院家庭醫學科張舜欽醫師的受訪衛教整理。爸媽走路變慢、藥越吃越多、記性變差？用白話整理健康長壽、衰弱與肌少症、多重用藥、失智照護與安寧緩和的報導與影片。">
 <meta name="google-site-verification" content="cbkna842IUQH3O9E5ptdPD1j1McJEIR3iJWSWk4Uob0">
 <link rel="canonical" href="https://lifeslowclinic.github.io/">
@@ -62,17 +62,21 @@ h1 small{display:block;font-size:.4em;font-weight:400;letter-spacing:0;margin-to
 .st:hover .dot,.st:focus-visible .dot{transform:scale(1.25)}
 .st:focus-visible .dot{stroke:var(--ink)}
 .lbt{font:700 15px "Noto Sans TC",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
-.lbt tspan{fill:var(--acc)}
-.cap{margin:12px 0 0;font-size:14.5px;color:var(--mute)}
+.topics{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:18px}
+br.d,br.h{display:none}
+@media(min-width:1000px){.topics{grid-template-columns:repeat(5,minmax(0,1fr))}.topics .tq{font-size:17.5px}br.d{display:inline}}
+@media(min-width:880px){br.h{display:inline}}
+.topics a{display:flex;flex-direction:column;gap:4px;padding:14px 16px 14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;position:relative;transition:border-color .15s,background .15s}
+.topics a::after{content:"→";position:absolute;right:14px;bottom:12px;color:var(--acc);font-weight:700}
+.topics a:hover{border-color:var(--green);background:var(--pale)}
+.tk{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--green)}
+.tk::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none}
+.tq{font-family:"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB",serif;font-size:19px;line-height:1.35;font-weight:700;padding-right:18px}
 
-.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:16px;padding-bottom:6px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:22px;padding-bottom:10px}
 .chip{appearance:none;font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .chip:hover{border-color:var(--green)}
 .chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:light-dark(#ffffff,#0f1510);font-weight:700}
-.copy{margin-left:auto;appearance:none;font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--acc);background:transparent;color:var(--acc);font-weight:700;cursor:pointer}
-.copy:hover{background:var(--accpale)}
-.msg{width:100%;margin:0;min-height:1.4em;font-size:14px;color:var(--mute)}
-@media(max-width:600px){.copy{margin-left:0}}
 
 .sec{display:grid;gap:8px 48px;padding-top:clamp(26px,3.6vw,44px);padding-bottom:clamp(18px,2.6vw,30px);border-top:1px solid var(--line)}
 @media(min-width:880px){.sec{grid-template-columns:16rem minmax(0,1fr)}.hd{position:sticky;top:16px;align-self:start}}
@@ -114,7 +118,7 @@ footer p{margin:0 0 6px;max-width:62em}
   <div>
     <h1>人生慢診<small>醫師的受訪筆記</small></h1>
     <p class="aud">這幾年接受報紙和電視採訪，聊了不少照顧長輩的事。我把它們整理在這裡，給正在照顧爸媽的人，也給想把自己身體顧好的人。</p>
-    <p class="cnt">目前有 <b id="nA">24</b> 則（文章 <b id="nT">20</b>、影片 <b id="nV">4</b>），整理到 2026 年 12 月</p>
+    <p class="cnt">更新到 2026 年 12 月</p>
   </div>
   <div class="card">
     <p class="lb">受訪醫師</p>
@@ -128,20 +132,24 @@ footer p{margin:0 0 6px;max-width:62em}
 <nav class="fig" id="scene" aria-label="主題"><svg id="sv" role="group" aria-label="五個主題站點"></svg></nav>
 
 <div class="wrap">
-  <p class="cap">五個主題沿著這條路排下來，點站名可以直接跳過去。</p>
+  <nav class="topics" aria-label="主題">
+    <a href="#aging"><span class="tk">活得健康</span><span class="tq">想把身體顧好，<br class="d">從哪裡開始</span></a>
+    <a href="#frailty"><span class="tk">腳有力氣</span><span class="tq">爸媽走路變慢、<br class="d">腳沒力</span></a>
+    <a href="#meds"><span class="tk">藥吃得對</span><span class="tq">看很多科、<br class="d">吃很多藥</span></a>
+    <a href="#dementia"><span class="tk">不怕走失</span><span class="tq">爸媽記性變差，<br class="d">怕他走失</span></a>
+    <a href="#palliative"><span class="tk">好好陪伴</span><span class="tq">陪爸媽<br class="d">走最後一段路</span></a>
+  </nav>
   <div class="ctl" role="group" aria-label="篩選類型">
     <button class="chip" data-f="all" aria-pressed="true">全部</button>
-    <button class="chip" data-f="t" aria-pressed="false">看文章</button>
-    <button class="chip" data-f="v" aria-pressed="false">看影片</button>
-    <button class="copy" id="copy">複製連結</button>
-    <p class="msg" id="msg" aria-live="polite"></p>
+    <button class="chip" data-f="t" aria-pressed="false">只看文章</button>
+    <button class="chip" data-f="v" aria-pressed="false">只看影片</button>
   </div>
 </div>
 
 <main class="wrap">
 
 <section class="sec" id="aging">
-  <div class="hd"><h2>想把身體顧好，從哪裡開始</h2><p class="kw">健康長壽</p><p class="lead">名人長壽的新聞很多，真正用得上的，多半是很普通的生活習慣。</p></div>
+  <div class="hd"><h2><span>想把身體顧好，<br class="h">從哪裡開始</span></h2><p class="kw">健康長壽</p><p class="lead">名人長壽的新聞很多，真正用得上的，多半是很普通的生活習慣。</p></div>
   <ol>
     <li class="it" data-t="t"><time>2026.12.09</time><div><a href="https://www.chinatimes.com/realtimenews/20261209002281-260418" target="_blank" rel="noopener">想開始顧身體？這份清單可以先照著做</a><p class="sum">作息、吃飯、運動、跟人往來，一項一項來，不用一次全部做到。</p><p class="meta"><span class="tag">文章</span><span class="src">中時新聞網</span></p><p class="orig">原標題〈診間問問》老了不一定會衰 保健怎麼開始？醫給最佳起手式〉</p></div></li>
     <li class="it" data-t="t"><time>2026.12</time><div><a href="https://health.tvbs.com.tw/regimen/367880" target="_blank" rel="noopener">每天走十分鐘，比偶爾拚一次有用</a><p class="sum">長壽跟基因有關，生活習慣一樣重要。與其久久運動一次，不如每天固定走一段。</p><p class="meta"><span class="tag">文章</span><span class="src">TVBS 健康2.0</span></p><p class="orig">原標題〈巴菲特96歲逝！喝可樂不喝水長壽他卻得大腸癌？醫揭基因與5長壽習慣〉</p></div></li>
@@ -156,7 +164,7 @@ footer p{margin:0 0 6px;max-width:62em}
 </section>
 
 <section class="sec" id="frailty">
-  <div class="hd"><h2>爸媽走路變慢、腳沒力</h2><p class="kw">衰弱、肌少症、跌倒</p><p class="lead">腳沒力不一定只能接受，很多人練一陣子就回來了。在家也能先自己檢查。</p></div>
+  <div class="hd"><h2><span>爸媽走路變慢、<br class="h">腳沒力</span></h2><p class="kw">衰弱、肌少症、跌倒</p><p class="lead">腳沒力不一定只能接受，很多人練一陣子就回來了。在家也能先自己檢查。</p></div>
   <ol>
     <li class="it" data-t="t"><time>2026.10</time><div><a href="https://www.cdns.com.tw/articles/1478367" target="_blank" rel="noopener">每天散步腳還是軟？試試坐著抬腿</a><p class="sum">光散步不一定練得到大腿。先坐著抬腿，習慣了再練起立坐下，旁邊最好有家人陪。</p><p class="meta"><span class="tag">文章</span><span class="src">中華日報</span></p><p class="orig">原標題〈每天散步仍腿軟 居家坐姿抬腿抗老〉</p></div></li>
     <li class="it" data-t="t"><time>2026.10</time><div><a href="https://health.tvbs.com.tw/medical/366627" target="_blank" rel="noopener">走不動，不一定是膝蓋的問題</a><p class="sum">也可能是神經或血管。如果突然一邊沒力、嘴歪、講話不清楚，要當成中風，馬上打 119。</p><p class="meta"><span class="tag">文章</span><span class="src">TVBS 健康2.0</span></p><p class="orig">原標題〈董念台享壽77歲！生前嘆「兩條腿就可以把我整死」 腿痛走不動伴隨這些警訊恐致命〉</p></div></li>
@@ -167,7 +175,7 @@ footer p{margin:0 0 6px;max-width:62em}
 </section>
 
 <section class="sec" id="meds">
-  <div class="hd"><h2>看很多科、吃很多藥</h2><p class="kw">多重用藥、慢性病、中風與感冒</p><p class="lead">藥不是吃越多越安心。拿出來整理一次，常常可以少吃幾顆，人也比較舒服。</p></div>
+  <div class="hd"><h2><span>看很多科、<br class="h">吃很多藥</span></h2><p class="kw">多重用藥、慢性病、中風與感冒</p><p class="lead">藥不是吃越多越安心。拿出來整理一次，常常可以少吃幾顆，人也比較舒服。</p></div>
   <ol>
     <li class="it" data-t="t"><time>2026.10.29</time><div><a href="https://www.chinatimes.com/realtimenews/20261029000010-260418" target="_blank" rel="noopener">藥越吃越多，帶藥袋來整理一次吧</a><p class="sum">藥多了容易重複、互相影響，或出現副作用。把所有藥袋帶到整合門診，可以安全地減。</p><p class="meta"><span class="tag">文章</span><span class="src">中時新聞網</span></p><p class="orig">原標題〈診間問問》長輩慢性病多、看很多科、吃很多藥，常頭暈疲倦，該怎麼辦？〉</p></div></li>
     <li class="it" data-t="t"><time>2025.05</time><div><a href="https://health.tvbs.com.tw/medical/354841" target="_blank" rel="noopener">長輩感冒，別只當小感冒</a><p class="sum">有時會變成肺炎或心肌炎。平常血壓偏高的人，血壓突然變「正常」，反而要小心。</p><p class="meta"><span class="tag">文章</span><span class="src">TVBS 健康2.0</span></p><p class="orig">原標題〈感冒奪命！81歲大力水手大叔病逝 高血壓變正常是心衰預兆 醫曝感冒5併發症地雷〉</p><p class="was">受訪時任職：大林慈濟醫院（現為嘉義長庚醫院醫師）</p></div></li>
@@ -177,7 +185,7 @@ footer p{margin:0 0 6px;max-width:62em}
 </section>
 
 <section class="sec" id="dementia">
-  <div class="hd"><h2>爸媽記性變差，怕他走失</h2><p class="kw">失智照護</p><p class="lead">追蹤器常常戴不住。家人、鄰居、巷口超商一起多看一眼，反而比較有用。</p></div>
+  <div class="hd"><h2><span>爸媽記性變差，<br class="h">怕他走失</span></h2><p class="kw">失智照護</p><p class="lead">追蹤器常常戴不住。家人、鄰居、巷口超商一起多看一眼，反而比較有用。</p></div>
   <ol>
     <li class="it" data-t="t"><time>2025.01</time><div><a href="https://health.tvbs.com.tw/medical/352471" target="_blank" rel="noopener">長輩不肯戴追蹤器，還有別的辦法</a><p class="sum">門口裝感應器或監視器，再拜託鄰居、超商幫忙留意，效果常常更好。</p><p class="meta"><span class="tag">文章</span><span class="src">TVBS 健康2.0</span></p><p class="orig">原標題〈林葉亭失智父走失第5天呼喊「爸爸你還不趕快回家」醫教7招防走失〉</p><p class="was">受訪時任職：大林慈濟醫院（現為嘉義長庚醫院醫師）</p></div></li>
     <li class="it" data-t="t"><time>2025.01</time><div><a href="https://health.udn.com/health/story/10695/8502805" target="_blank" rel="noopener">清晨最容易走失，找不到人就馬上報案</a><p class="sum">記性變差的長輩容易分不清白天晚上。作息盡量規律；萬一走失，不用等 24 小時，馬上報案。</p><p class="meta"><span class="tag">文章</span><span class="src">元氣網</span></p><p class="orig">原標題〈林葉亭85歲失智父失蹤5天 醫：失智走失不只「忘記路」〉</p><p class="was">受訪時任職：大林慈濟醫院（現為嘉義長庚醫院醫師）</p></div></li>
@@ -185,7 +193,7 @@ footer p{margin:0 0 6px;max-width:62em}
 </section>
 
 <section class="sec" id="palliative">
-  <div class="hd"><h2>陪爸媽走最後一段路</h2><p class="kw">安寧緩和</p><p class="lead">安寧不是放棄。重點是讓人舒服，也讓家人心裡有底。早點知道，到時候比較不會慌。</p></div>
+  <div class="hd"><h2><span>陪爸媽<br class="h">走最後一段路</span></h2><p class="kw">安寧緩和</p><p class="lead">安寧不是放棄。重點是讓人舒服，也讓家人心裡有底。早點知道，到時候比較不會慌。</p></div>
   <div>
     <div class="clar" role="note">
       <h3>安寧照護，不是不給吃、不給水</h3>
@@ -218,37 +226,14 @@ footer p{margin:0 0 6px;max-width:62em}
 
 <script>
 {
-  const its=[...document.querySelectorAll('.it')];
-  document.getElementById('nA').textContent=its.length;
-  document.getElementById('nT').textContent=its.filter(i=>i.dataset.t==='t').length;
-  document.getElementById('nV').textContent=its.filter(i=>i.dataset.t==='v').length;
-
   const chips=[...document.querySelectorAll('.chip')];
   chips.forEach(c=>c.addEventListener('click',()=>{
     document.body.dataset.f=c.dataset.f;
     chips.forEach(x=>x.setAttribute('aria-pressed',x===c?'true':'false'));
   }));
 
-  const msg=document.getElementById('msg');
-  document.getElementById('copy').addEventListener('click',async()=>{
-    const f=document.body.dataset.f;
-    const out=[];
-    document.querySelectorAll('main .sec').forEach(s=>{
-      const items=[...s.querySelectorAll('.it')].filter(i=>f==='all'||i.dataset.t===f);
-      if(!items.length)return;
-      out.push('【'+s.querySelector('h2').textContent+'】');
-      items.forEach(i=>{
-        const a=i.querySelector('a');
-        out.push('・'+a.textContent+'（'+i.querySelector('.src').textContent+'，'+i.querySelector('time').textContent+'）\n  '+a.href);
-      });
-      out.push('');
-    });
-    try{await navigator.clipboard.writeText(out.join('\n'));msg.textContent='已複製目前篩選的連結。';}
-    catch(e){msg.textContent='瀏覽器不允許自動複製，請直接點選各篇連結。';}
-  });
-
   const ST=[['aging','活得健康'],['frailty','腳有力氣'],['meds','藥吃得對'],['dementia','不怕走失'],['palliative','好好陪伴']]
-    .map(([id,n])=>({id,n,c:document.querySelectorAll('#'+id+' .it').length}));
+    .map(([id,n])=>({id,n}));
   const TS=[.12,.31,.5,.69,.88];
   const fig=document.getElementById('scene');
   const sv=document.getElementById('sv');
@@ -292,23 +277,25 @@ footer p{margin:0 0 6px;max-width:62em}
     ST.forEach((s,i)=>{
       const p=road.getPointAtLength(L*TS[i]);
       const up=wide||i%2===0;
-      const lw=s.n.length*15+String(s.c).length*9+8;
+      const lw=s.n.length*15+8;
       const lx=Math.min(Math.max(p.x,lw/2+8),W-lw/2-8);
       const ly=up?p.y-20:p.y+31;
-      st+=`<a href="#${s.id}" data-id="${s.id}" class="st" aria-label="${s.n}，${s.c} 則"><circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="22" style="fill:transparent"/><circle class="dot" cx="${f1(p.x)}" cy="${f1(p.y)}" r="9"/><text class="lbt" x="${f1(lx)}" y="${f1(ly)}" text-anchor="middle">${s.n} <tspan>${s.c}</tspan></text></a>`;
+      st+=`<a href="#${s.id}" data-id="${s.id}" class="st" aria-label="${s.n}"><circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="22" style="fill:transparent"/><circle class="dot" cx="${f1(p.x)}" cy="${f1(p.y)}" r="9"/><text class="lbt" x="${f1(lx)}" y="${f1(ly)}" text-anchor="middle">${s.n}</text></a>`;
     });
     sv.insertAdjacentHTML('beforeend',st);
   };
   const ro=new ResizeObserver(draw);
   ro.observe(fig);
 
-  sv.addEventListener('click',e=>{
-    const a=e.target.closest('a.st');
+  const go=e=>{
+    const a=e.target.closest('a.st,.topics a');
     if(!a)return;
     e.preventDefault();
-    const el=document.getElementById(a.dataset.id);
+    const el=document.getElementById(a.dataset.id||a.getAttribute('href').slice(1));
     if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-  });
+  };
+  sv.addEventListener('click',go);
+  document.querySelector('.topics').addEventListener('click',go);
 }
 </script>
 </body>
