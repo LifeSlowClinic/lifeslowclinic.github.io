@@ -3,6 +3,13 @@
   const hs=location.hash.slice(1);
   if(document.getElementById('scene')&&['aging','frailty','meds','dementia','palliative'].includes(hs))location.replace(hs+'.html');
 
+  /* share: LINE link is in the page; the phone's own share sheet when available */
+  document.querySelectorAll('.share .more').forEach(b=>{
+    if(!navigator.share)return;
+    b.hidden=false;
+    b.addEventListener('click',()=>navigator.share({title:document.title,url:b.dataset.url}).catch(()=>{}));
+  });
+
   const chips=[...document.querySelectorAll('.chip')];
   chips.forEach(c=>c.addEventListener('click',()=>{
     document.body.dataset.f=c.dataset.f;
