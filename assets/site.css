@@ -192,3 +192,12 @@ body.hp footer{margin-top:0}
   body.hp footer .wrap{padding-top:14px;padding-bottom:16px}
   body.hp footer p{margin:0 0 2px}
 }
+/* summary box: common sayings first, then the other points */
+.clar .say{margin:0}
+.clar .say>div{padding:10px 0;border-bottom:1px dashed color-mix(in srgb,var(--acc) 32%,transparent)}
+.clar .say>div:first-child{padding-top:4px}
+.clar .say dt{font-size:15.5px;color:var(--mute)}
+.clar .say dd{margin:4px 0 0;font-size:15.5px;color:var(--ink)}
+.clar .say .lb{display:inline-block;font-size:13px;line-height:1;padding:4px 7px;margin-right:6px;border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,#fff);color:var(--mute);font-weight:700;vertical-align:2px}
+.clar .say .lb.ok{background:var(--green);color:#fff}
+.clar .say+ul{margin-top:10px}
