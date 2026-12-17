@@ -204,3 +204,21 @@ body.hp footer{margin-top:0}
 .clar .say .lb{display:inline-block;font-size:13px;line-height:1;padding:4px 7px;margin-right:6px;border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,#fff);color:var(--mute);font-weight:700;vertical-align:2px}
 .clar .say .lb.ok{background:var(--green);color:#fff}
 .clar .say+ul{margin-top:10px}
+/* clinic page: hours and the hospital's registration link beside the doctor's photo */
+.hrs{margin:16px 0 0}
+.hrs>div{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px dashed color-mix(in srgb,var(--green) 30%,transparent)}
+.hrs>div:last-child{border-bottom:0}
+.hrs dt{font-weight:700;color:var(--green)}
+.hrs dd{margin:0}
+.loc{margin:10px 0 0;font-size:15.5px}
+.reg{margin:16px 0 0}
+.reg a{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;font-size:16.5px;text-decoration:none}
+.reg a::after{content:"›";font-size:1.2em;line-height:1}
+.reg a:hover{background:color-mix(in srgb,var(--acc) 88%,#000)}
+.clinic .note{margin:10px 0 0}
+.poster{margin:0}
+.poster img{display:block;width:100%;max-width:420px;height:auto;border-radius:16px;border:1px solid var(--line)}
+.card .go{margin-top:6px}
+.card .go a{display:inline-flex;align-items:center;gap:4px;min-height:40px;color:var(--acc);font-weight:700;text-decoration:none}
+.card .go a::after{content:"›";font-size:1.2em;line-height:1}
+.card .go a:hover{text-decoration:underline;text-underline-offset:4px}
