@@ -4349,6 +4349,11 @@ window.KIT = (function () {
       /* 第一次用「?me=1」打開的那支手機，接收原本遊戲的進度；其他人是新玩家 */
       if (/[?&]me=1(&|$)/.test(location.search) && !ls.get('prog')) ls.set('webme', '1');
       var me = ls.get('webme') === '1';
+      if (!me) {
+        /* 同學是新玩家：不用邦邦的名字，也不帶邦邦紙本考卷的錯題標記 */
+        C.defaultName = '新隊員';
+        (B.units || []).forEach(function (u) { (u.qs || []).forEach(function (q) { if (q && q.miss) delete q.miss; }); });
+      }
       var units = (B.units || []).map(function (u) { return { id: u.id, data: function () { return u; } }; });
       function cfgNow() { var c = B.cfg || {}; return { name: me ? (c.name || '') : (ls.get('webname') || ''), pin: '', round: c.round || 0, lim: c.lim == null ? null : c.lim }; }
       function docRef(path) {
@@ -4463,7 +4468,15 @@ window.KIT = (function () {
     if (a.some(function (x) { return x.k === key; })) return;
     a.push({ k: key, d: dayKey(), who: d.n, me: d.oc, them: d.c }); chalSave(a);
   }
+  function vWebName() {
+    return '<section class="chal panel" style="margin-top:24px"><b class="chal-h">歡迎加入銀河衝刺隊！</b><p>先取一個暱稱，遊戲裡會這樣叫你。</p><label class="lab" for="wn-name">你的暱稱（不要寫真名）</label><input id="wn-name" class="field" maxlength="8" autocomplete="off" placeholder="例如：火箭小明"><button class="btn primary wide" data-act="wname-go">開始冒險</button></section>';
+  }
   var WEBACT = {
+    'wname-go': function () {
+      var el = document.getElementById('wn-name'), nm = cleanName(el && el.value);
+      if (!nm) { toast('先取一個暱稱'); if (el) el.focus(); return; }
+      ls.set('webname', nm); S.cfg.name = nm; go('home');
+    },
     'chal-share': function (d) {
       var r = S.result; if (!r) return;
       var tot = (r.qids || []).length || r.n;
@@ -4543,10 +4556,11 @@ window.KIT = (function () {
   function render() {
     S.pending = false;
     if (CHIN && S.dbState === 'ok' && S.progLoaded) { S.chalIn = CHIN; if (CHIN.k === 'r') chalRecord(CHIN.d); CHIN = null; S.round = null; S.result = null; S.scene = null; S.screen = 'chal'; }
+    if (WEB && S.dbState === 'ok' && S.progLoaded && !S.chalIn && S.screen === 'home' && ls.get('webme') !== '1' && !ls.get('webname')) { S.scene = null; S.screen = 'wname'; }
     srInit(); bdCheck();
     document.body.classList.toggle('zy', !!(C.bopomofo && S.zy));
     postLoad();
-    var v = { home: vHome, subj: vSubj, gate: vGate, battle: vBattle, result: vResult, dex: vDex, review: vReview, shop: vShop, parent: vParent, cabin: vCabin, log: vLog, moves: vMoves, flash: vFlash, duel: vDuel, badges: vBadges, exam: vExam, chal: vChal }[S.screen] || vHome;
+    var v = { home: vHome, subj: vSubj, gate: vGate, battle: vBattle, result: vResult, dex: vDex, review: vReview, shop: vShop, parent: vParent, cabin: vCabin, log: vLog, moves: vMoves, flash: vFlash, duel: vDuel, badges: vBadges, exam: vExam, chal: vChal, wname: vWebName }[S.screen] || vHome;
     checkStory();
     app.innerHTML = v() + (S.scene ? vScene() : '');
     var fx = null, rf = false, R = S.round;
