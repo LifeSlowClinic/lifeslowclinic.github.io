@@ -2805,7 +2805,7 @@ window.KIT = (function () {
   }
   function allUnits() { var out = []; SUBJ.forEach(function (k) { out = out.concat(unitsOf(k)); }); return out; }
   function qCount(u) { return (u.qs || []).length; }
-  function weak(id, q) { return !!(S.prog.sr && S.prog.sr[id]) || !!(q && q.miss && !S.prog.st[id]); }
+  function weak(id, q) { if (kidOnly()) return false; return !!(S.prog.sr && S.prog.sr[id]) || !!(q && q.miss && !S.prog.st[id]); }
   function qIndex() { var m = {}; S.units.concat(gAll()).forEach(function (u) { (u.qs || []).forEach(function (q) { if (q && q.id) m[q.id] = { q: q, u: u }; }); }); return m; }
   function weakList() { var idx = qIndex(), out = []; Object.keys(idx).forEach(function (id) { if (weak(id, idx[id].q)) out.push(idx[id]); }); return out; }
   function streakNow() { var p = S.prog; return (p.last === dayKey() || p.last === dayShift(-1)) ? (p.streak || 0) : 0; }
@@ -4343,6 +4343,9 @@ window.KIT = (function () {
   }
   /* ---------- 網站版：題庫從 data/bank.json 讀，進度存在這支手機 ---------- */
   var WEB = true, WEBB = null;
+  /* 同學版：不記錄錯題、沒有練習時間限制，需要暱稱加密碼登入 */
+  function kidOnly() { return WEB && ls.get('webme') !== '1'; }
+  function acctGet() { try { return JSON.parse(ls.get('webacct') || 'null'); } catch (e) { return null; } }
   function webDb() {
     return fetch('data/bank.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('bank ' + r.status); return r.json(); }).then(function (B) {
       WEBB = B;
@@ -4469,13 +4472,32 @@ window.KIT = (function () {
     a.push({ k: key, d: dayKey(), who: d.n, me: d.oc, them: d.c }); chalSave(a);
   }
   function vWebName() {
-    return '<section class="chal panel" style="margin-top:24px"><b class="chal-h">歡迎加入銀河遊戲王！</b><p>先取一個暱稱，遊戲裡會這樣叫你。</p><label class="lab" for="wn-name">你的暱稱（不要寫真名）</label><input id="wn-name" class="field" maxlength="8" autocomplete="off" placeholder="例如：火箭小明"><button class="btn primary wide" data-act="wname-go">開始冒險</button></section>';
+    var acc = acctGet();
+    var h = '<section class="chal panel" style="margin-top:24px">' + (acc ? '<b class="chal-h">登入銀河遊戲王</b><p>輸入你的暱稱和密碼。</p>' : '<b class="chal-h">歡迎加入銀河遊戲王！</b><p>建立帳號：取一個暱稱，再設一組密碼。</p>');
+    h += '<label class="lab" for="wn-name">暱稱（不要寫真名）</label><input id="wn-name" class="field" maxlength="8" autocomplete="off" placeholder="例如：火箭小明">';
+    h += '<label class="lab" for="wn-pw">密碼（至少 4 個字）</label><input id="wn-pw" class="field" type="password" maxlength="20" autocomplete="new-password">';
+    if (!acc) h += '<label class="lab" for="wn-pw2">再輸入一次密碼</label><input id="wn-pw2" class="field" type="password" maxlength="20" autocomplete="new-password">';
+    h += '<button class="btn primary wide" data-act="wname-go">' + (acc ? '登入' : '建立帳號並開始冒險') + '</button></section>';
+    return h;
   }
   var WEBACT = {
     'wname-go': function () {
       var el = document.getElementById('wn-name'), nm = cleanName(el && el.value);
+      var pe = document.getElementById('wn-pw'), pw = pe ? String(pe.value || '') : '';
       if (!nm) { toast('先取一個暱稱'); if (el) el.focus(); return; }
-      ls.set('webname', nm); S.cfg.name = nm; go('home');
+      if (!pw) { toast('請輸入密碼'); if (pe) pe.focus(); return; }
+      var acc = acctGet();
+      if (acc) { if (acc.name !== nm || acc.pw !== pw) { toast('暱稱或密碼不對'); return; } }
+      else {
+        var p2 = document.getElementById('wn-pw2');
+        if (pw.length < 4) { toast('密碼至少 4 個字'); if (pe) pe.focus(); return; }
+        if (!p2 || p2.value !== pw) { toast('兩次密碼不一樣'); return; }
+        ls.set('webacct', JSON.stringify({ name: nm, pw: pw }));
+      }
+      ls.set('webname', nm); S.cfg.name = nm; go(S.chalIn ? 'chal' : 'home');
+    },
+    'wlogout': function () {
+      ls.set('webname', ''); S.cfg.name = ''; S.chalIn = null; S.scene = null; go('wname');
     },
     'chal-share': function (d) {
       var r = S.result; if (!r) return;
@@ -4485,7 +4507,8 @@ window.KIT = (function () {
     },
     'chal-go': function () {
       var c = S.chalIn; if (!c || c.k !== 'c') return;
-      if (ls.get('webme') !== '1') {
+      if (kidOnly()) { if (!ls.get('webname')) { go('wname'); return; } }
+      else if (ls.get('webme') !== '1') {
         var el = document.getElementById('chal-name'), nm = cleanName(el && el.value);
         if (!nm) { toast('先取一個暱稱'); if (el) el.focus(); return; }
         ls.set('webname', nm); S.cfg.name = nm;
@@ -5355,13 +5378,14 @@ window.KIT = (function () {
     h += ptBar() + vNews() + vStatus() + vGeptCard() + vMap();
     var nh = novaHint();
     h += '<section class="nova panel"><span class="nv-art">' + novaSVG(nh[1]) + '</span><div class="nv-t"><b>諾娃</b><p>' + esc(nh[0]) + '</p></div><button class="link nv-log" data-act="go" data-to="log">' + icon('book') + ' 日誌</button></section>';
+    if (kidOnly()) h += '<div class="row" style="justify-content:flex-end;margin:-6px 0 10px"><button class="btn" data-act="wlogout">登出</button></div>';
     h += vPost();
     h += vArena();
     h += vQuests();
     h += '<h2 class="sec">銀河基地</h2><div class="fac">';
     h += '<button class="tile panel" data-act="go" data-to="shop">' + icon('shop') + '<span><b>星港補給站</b><small>買裝備、強化、佈置</small></span>' + (affordable ? '<i class="dot-new" aria-label="有買得起的新東西"></i>' : '') + '</button>';
     h += '<button class="tile panel" data-act="go" data-to="cabin">' + icon('home') + '<span><b>艦長室</b><small>換裝、招式、能力</small></span>' + (mvNewN() ? '<i class="dot-new" aria-label="有新招式"></i>' : '') + '</button>';
-    h += '<button class="tile panel" data-act="go" data-to="review">' + icon('target') + '<span><b>訓練艙</b><small>' + (dueN ? '今天複習 ' + dueN + ' 題' : weakN ? '今天複習完了' : '目前沒有錯題') + '</small></span>' + (dueN ? '<b class="badge-n num fac-n">' + dueN + '</b>' : '') + '</button>' + exTile();
+    if (!kidOnly()) h += '<button class="tile panel" data-act="go" data-to="review">' + icon('target') + '<span><b>訓練艙</b><small>' + (dueN ? '今天複習 ' + dueN + ' 題' : weakN ? '今天複習完了' : '目前沒有錯題') + '</small></span>' + (dueN ? '<b class="badge-n num fac-n">' + dueN + '</b>' : '') + '</button>' + exTile();
     h += '<button class="tile panel" data-act="go" data-to="dex">' + icon('grid') + '<span><b>研究站</b><small>星獸圖鑑 ' + caught + '/' + S.units.length + (S.prog.fin ? '・覺醒 ' + awN() : '') + '</small></span></button>';
     h += bdTile() + '</div>';
     h += '<footer class="foot"><span class="note">共 <b class="num">' + totStars + '</b> 顆星</span><button class="link" data-act="mute" aria-pressed="' + (!S.muted) + '">音效：' + (S.muted ? '關' : '開') + '</button><button class="link" data-act="bgm" aria-pressed="' + BGM.on + '">音樂：' + (BGM.on ? '開' : '關') + '</button><button class="link" data-act="fx" aria-pressed="' + !RM + '">特效：' + (RM ? '簡化' : '完整') + '</button>';
@@ -6117,10 +6141,11 @@ window.KIT = (function () {
   function limMin() { var v = S.cfg && S.cfg.lim; return v == null || v === '' || isNaN(+v) ? 40 : Math.max(0, Math.min(300, +v | 0)); }
   function ptSec(d) { return Math.round(+((S.prog.pt || {})[d || dayKey()]) || 0); }
   function ptMin(d) { return Math.floor(ptSec(d) / 60); }
-  function overLim() { var L = limMin(); return L > 0 && ptSec() >= L * 60; }
+  function overLim() { if (kidOnly()) return false; var L = limMin(); return L > 0 && ptSec() >= L * 60; }
   function limHalf(n) { return overLim() ? Math.ceil(n / 2) : n; }
   function busyPlay() { var sc = S.screen; return (sc === 'exam' && S.ex && S.ex.phase === 'run') || sc === 'battle' || (sc === 'flash' && S.fl && S.fl.phase === 'play') || (sc === 'duel' && S.du && S.du.phase === 'play'); }
   function ptTick() {
+    if (kidOnly()) return;
     var now = Date.now(), dt = PT.last ? Math.min(15, (now - PT.last) / 1000) : 0; PT.last = now;
     if (!dt || !S.progReal || !S.prog.pt || document.visibilityState !== 'visible' || now - PT.inp > 60000 || S.screen === 'parent') return;
     var p = S.prog, d = dayKey(), was = overLim(), m0 = ptMin(), L = limMin();
@@ -6142,6 +6167,7 @@ window.KIT = (function () {
   clearInterval(window.__ptIv); window.__ptIv = setInterval(ptTick, 5000);
   /* 首頁：今天練了多久 */
   function ptBar() {
+    if (kidOnly()) return '';
     var L = limMin(), m = ptMin();
     if (!S.progReal) return '';
     if (L > 0 && overLim()) {
@@ -6604,7 +6630,7 @@ window.KIT = (function () {
     if (r.qnew && r.qnew.length) h += '<div class="banner quest">任務完成：' + esc(r.qnew.join('、')) + '・回星圖領獎勵</div>';
     if ((r.mode === 'unit' || r.mode === 'mix') && !r.beat && !r.failed) h += '<p class="res-tip">星獸還剩 ' + r.hpLeft + ' HP。第一次就答對才會累積連擊，使出傷害更高的招式；到補給站提升攻擊力，每一擊也會更痛。</p>';
     if (r.boss && !r.beat && !r.failed) h += '<p class="res-tip">' + bossLabel(r.mode) + '還剩 ' + r.hpLeft + ' HP。連擊越高傷害越高，超新星一發 45 點，記得用。答錯的題目已經收進訓練艙，練熟再來。</p>';
-    if (r.wrongs.length) {
+    if (r.wrongs.length && !kidOnly()) {
       h += '<details class="wrongs panel"><summary>看看答錯的 ' + r.wrongs.length + ' 題</summary><ol>';
       r.wrongs.forEach(function (w) { h += '<li><p class="zyt">' + fmt(w.q.q) + '</p>' + (w.q.img ? '<img class="w-img" src="' + esc(w.q.img) + '" alt="題目附圖">' : '') + '<p class="w-a">你的答案：' + esc(w.given) + '　正確：<b class="zyt">' + fmt(w.right) + '</b></p>' + (w.q.e ? '<p class="w-e zyt">' + fmt(w.q.e) + '</p>' : '') + '</li>'; });
       h += '</ol></details>';
