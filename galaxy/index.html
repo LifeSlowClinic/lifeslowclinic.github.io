@@ -4472,12 +4472,15 @@ window.KIT = (function () {
     a.push({ k: key, d: dayKey(), who: d.n, me: d.oc, them: d.c }); chalSave(a);
   }
   function vWebName() {
-    var acc = acctGet();
-    var h = '<section class="chal panel" style="margin-top:24px">' + (acc ? '<b class="chal-h">登入銀河遊戲王</b><p>輸入你的暱稱和密碼。</p>' : '<b class="chal-h">歡迎加入銀河遊戲王！</b><p>建立帳號：取一個暱稱，再設一組密碼。</p>');
+    var acc = acctGet(), create = !acc || !!S.wnCreate;
+    var head = create
+      ? '<div class="row" style="justify-content:space-between;align-items:center"><b class="chal-h">' + (acc ? '建立新帳號' : '歡迎加入銀河遊戲王！') + '</b>' + (acc ? '<button class="link" data-act="wname-mode" data-m="login">返回登入</button>' : '') + '</div><p>' + (acc ? '取一個新的暱稱，再設一組密碼。' : '建立帳號：取一個暱稱，再設一組密碼。') + '</p>'
+      : '<div class="row" style="justify-content:space-between;align-items:center"><b class="chal-h">登入銀河遊戲王</b><button class="link" data-act="wname-mode" data-m="create">建立帳號</button></div><p>輸入你的暱稱和密碼。</p>';
+    var h = '<section class="chal panel" style="margin-top:24px">' + head;
     h += '<label class="lab" for="wn-name">暱稱（不要寫真名）</label><input id="wn-name" class="field" maxlength="8" autocomplete="off" placeholder="例如：火箭小明">';
     h += '<label class="lab" for="wn-pw">密碼（至少 4 個字）</label><input id="wn-pw" class="field" type="password" maxlength="20" autocomplete="new-password">';
-    if (!acc) h += '<label class="lab" for="wn-pw2">再輸入一次密碼</label><input id="wn-pw2" class="field" type="password" maxlength="20" autocomplete="new-password">';
-    h += '<button class="btn primary wide" data-act="wname-go">' + (acc ? '登入' : '建立帳號並開始冒險') + '</button></section>';
+    if (create) h += '<label class="lab" for="wn-pw2">再輸入一次密碼</label><input id="wn-pw2" class="field" type="password" maxlength="20" autocomplete="new-password">';
+    h += '<button class="btn primary wide" data-act="wname-go">' + (create ? '建立帳號並開始冒險' : '登入') + '</button></section>';
     return h;
   }
   var WEBACT = {
@@ -4486,7 +4489,7 @@ window.KIT = (function () {
       var pe = document.getElementById('wn-pw'), pw = pe ? String(pe.value || '') : '';
       if (!nm) { toast('先取一個暱稱'); if (el) el.focus(); return; }
       if (!pw) { toast('請輸入密碼'); if (pe) pe.focus(); return; }
-      var acc = acctGet();
+      var acc = S.wnCreate ? null : acctGet();
       if (acc) { if (acc.name !== nm || acc.pw !== pw) { toast('暱稱或密碼不對'); return; } }
       else {
         var p2 = document.getElementById('wn-pw2');
@@ -4494,10 +4497,11 @@ window.KIT = (function () {
         if (!p2 || p2.value !== pw) { toast('兩次密碼不一樣'); return; }
         ls.set('webacct', JSON.stringify({ name: nm, pw: pw }));
       }
-      ls.set('webname', nm); S.cfg.name = nm; go(S.chalIn ? 'chal' : 'home');
+      ls.set('webname', nm); S.cfg.name = nm; S.wnCreate = false; go(S.chalIn ? 'chal' : 'home');
     },
+    'wname-mode': function (d) { S.wnCreate = d.m === 'create'; go('wname'); },
     'wlogout': function () {
-      ls.set('webname', ''); S.cfg.name = ''; S.chalIn = null; S.scene = null; go('wname');
+      ls.set('webname', ''); S.wnCreate = false; S.cfg.name = ''; S.chalIn = null; S.scene = null; go('wname');
     },
     'chal-share': function (d) {
       var r = S.result; if (!r) return;
