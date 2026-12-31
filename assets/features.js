@@ -53,9 +53,12 @@
     var tools = document.createElement('div');
     tools.className = 'tools';
     tools.innerHTML =
-      '<button type="button" class="tbtn" data-act="search" aria-expanded="false" aria-label="搜尋文章">搜尋</button>' +
-      '<button type="button" class="tbtn" data-act="small" aria-label="字體變小">A-</button>' +
-      '<button type="button" class="tbtn" data-act="big" aria-label="字體變大">A+</button>';
+      '<button type="button" class="tbtn tsearch" data-act="search" aria-expanded="false" aria-label="搜尋文章">' +
+        '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+        '<span>搜尋</span></button>' +
+      '<span class="tlabel">字體</span>' +
+      '<button type="button" class="tbtn tfont" data-act="small" aria-label="字體變小">A-</button>' +
+      '<button type="button" class="tbtn tfont" data-act="big" aria-label="字體變大">A+</button>';
     var panel = document.createElement('div');
     panel.className = 'spanel';
     panel.hidden = true;
@@ -64,12 +67,14 @@
       bar.querySelector('.wrap').appendChild(tools);
       bar.parentNode.insertBefore(panel, bar.nextSibling);
     } else {
-      var box = document.createElement('div');
-      box.className = 'home-tools';
-      panel.classList.add('float');
-      box.appendChild(tools);
-      box.appendChild(panel);
-      document.body.insertBefore(box, document.body.firstChild);
+      var row = document.createElement('div');
+      row.className = 'home-tools';
+      var inner = document.createElement('div');
+      inner.className = 'wrap home-tools-in';
+      inner.appendChild(tools);
+      row.appendChild(inner);
+      row.appendChild(panel);
+      document.body.insertBefore(row, document.body.firstChild);
     }
     var btn = tools.querySelector('[data-act="search"]');
     var input = panel.querySelector('input');
