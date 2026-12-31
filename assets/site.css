@@ -281,3 +281,9 @@ body.hp footer{margin-top:0}
 .cs-btns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .cs-btn{appearance:none;font:inherit;font-size:15px;font-weight:700;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--green);background:var(--green);color:#fff;cursor:pointer}
 .cs-btn.ghost{background:var(--bg);color:var(--green)}
+
+/* link card to care sheets page */
+.cs-card{display:block;margin:32px 0;padding:18px 20px;border-radius:16px;background:var(--accpale);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.cs-card:hover{border-color:var(--green)}
+.cs-card .tk{display:block;font-weight:700;font-size:18px;color:var(--green)}
+.cs-card .tq{display:block;margin-top:4px;color:var(--mute);font-size:15px}
