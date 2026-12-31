@@ -100,7 +100,7 @@ gtag('config', 'G-YHFWX0THRQ');
 
 <script>
 (function () {
-  var LANG = { zh: '中文', id: '印尼', tl: '菲律賓', vi: '越南' };
+  var LANG = { zh: '中文', id: '印尼語', tl: '菲律賓語', vi: '越南語' };
   document.addEventListener('click', function (e) {
     var t = e.target;
     var a = t.closest ? t.closest('.cs-dl a[download]') : null;
@@ -112,7 +112,7 @@ gtag('config', 'G-YHFWX0THRQ');
       var panel = a.closest('.cs-panel');
       gtag('event', 'care_sheet_download', {
         sheet: sheet,
-        language: LANG[panel ? panel.getAttribute('data-lang') : ''] || '',
+        sheet_language: LANG[panel ? panel.getAttribute('data-lang') : ''] || '',
         color_mode: /-bw\.pdf$/.test(a.getAttribute('href')) ? '黑白' : '彩色'
       });
       return;
