@@ -81,7 +81,7 @@ ol{list-style:none;margin:0;padding:0}
 .src-line{margin:6px 0 0;font-size:14.5px;line-height:1.6;color:var(--mute)}
 .src-line a{font-size:inherit}
 .orig{margin:6px 0 0;font-size:15px;line-height:1.6;color:var(--mute)}
-body[data-f=t] .it[data-t=v],body[data-f=v] .it[data-t=t]{display:none}
+body[data-f=t] .it[data-t=v],body[data-f=v] .it[data-t=t],body[data-f=t] .it[data-t=o],body[data-f=v] .it[data-t=o],body[data-f=o] .it:not([data-t=o]){display:none}
 @media(max-width:600px){.it{grid-template-columns:minmax(0,1fr)}.it time{font-size:15px;padding-top:0}}
 
 .clar{margin:0 0 14px;padding:18px 20px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
