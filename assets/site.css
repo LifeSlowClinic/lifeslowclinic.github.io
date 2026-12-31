@@ -287,3 +287,5 @@ body.hp footer{margin-top:0}
 .cs-card:hover{border-color:var(--green)}
 .cs-card .tk{display:block;font-weight:700;font-size:18px;color:var(--green)}
 .cs-card .tq{display:block;margin-top:4px;color:var(--mute);font-size:15px}
+
+.cs-plang{margin:0 0 6px;font-weight:700;font-size:17px;color:var(--green)}
