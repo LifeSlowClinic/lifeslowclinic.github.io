@@ -294,3 +294,5 @@ body.hp footer{margin-top:0}
 .cs-row{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:14px 0}
 .cs-dl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cs-dl a{text-align:center;min-height:44px;line-height:44px;padding:0 10px}
+.cs-mini{margin:14px 0 0;font-size:15px;text-align:center}
+.cs-mini a{color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:4px}
