@@ -25,6 +25,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=20261231i">
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YHFWX0THRQ"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-YHFWX0THRQ');
+</script>
 </head>
 <body data-f="all">
 
@@ -86,9 +94,35 @@
   <div class="wrap">
     <p>本站為衛教整理，不賣產品或保健食品，也不提供個別醫療諮詢或掛號；身體不適請就醫。</p>
     <p>報導與影片僅提供連結，不轉載原文或照片；標題與摘要為白話整理，版權屬各媒體。</p><p><a class="fb" href="https://www.facebook.com/61593686342354" target="_blank" rel="noopener">生活隨筆在粉專</a></p>
+    <p class="ga-note" style="font-size:13px">本站使用Google Analytics了解讀者如何使用網站，不蒐集個人身分資料。</p>
   </div>
 </footer>
 
+<script>
+(function () {
+  var LANG = { zh: '中文', id: '印尼', tl: '菲律賓', vi: '越南' };
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var a = t.closest ? t.closest('.cs-dl a[download]') : null;
+    if (a) {
+      var row = a.closest('.cs-row');
+      var label = row ? row.querySelector('.cs-name span') : null;
+      var txt = label ? label.textContent : '';
+      var sheet = txt.indexOf('冰箱') > -1 ? '冰箱' : txt.indexOf('交班') > -1 ? '交班' : txt.indexOf('藥袋') > -1 ? '藥袋' : txt;
+      var panel = a.closest('.cs-panel');
+      gtag('event', 'care_sheet_download', {
+        sheet: sheet,
+        language: LANG[panel ? panel.getAttribute('data-lang') : ''] || '',
+        color_mode: /-bw\.pdf$/.test(a.getAttribute('href')) ? '黑白' : '彩色'
+      });
+      return;
+    }
+    if (t.closest && t.closest('[data-copy="blank"]')) {
+      gtag('event', 'line_handover_copy');
+    }
+  });
+})();
+</script>
 <script src="assets/site.js?v=20261231i"></script>
 <script src="assets/features.js?v=20261231i" defer></script>
 </body>
