@@ -47,8 +47,46 @@
     }).join('');
   }
 
+  function initCareSheets() {
+    var root = document.querySelector('.care-sheets');
+    if (!root) return;
+    var langs = root.querySelectorAll('.cs-lang');
+    function show(l) {
+      langs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); });
+      root.querySelectorAll('.cs-panel').forEach(function (p) { p.hidden = p.getAttribute('data-lang') !== l; });
+    }
+    langs.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-lang')); }); });
+    show('zh');
+    var copy = root.querySelector('[data-copy]');
+    if (copy) {
+      copy.addEventListener('click', function () {
+        var txt = root.querySelector('.cs-blank').textContent;
+        function done() { copy.textContent = '已複製'; setTimeout(function () { copy.textContent = '複製空白版'; }, 2000); }
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = txt; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          ta.remove(); done();
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fallback);
+        else fallback();
+      });
+    }
+    var tg = root.querySelector('[data-toggle]');
+    if (tg) {
+      tg.addEventListener('click', function () {
+        var ex = root.querySelector('.cs-example');
+        var open = ex.hidden;
+        ex.hidden = !open;
+        tg.setAttribute('aria-expanded', String(open));
+        tg.textContent = open ? '收起範本' : '看範本';
+      });
+    }
+  }
+
   function init() {
     setSize(idx);
+    initCareSheets();
     var bar = document.querySelector('.bar');
     var tools = document.createElement('div');
     tools.className = 'tools';
